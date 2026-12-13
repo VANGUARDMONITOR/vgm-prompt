@@ -73,6 +73,17 @@ Desinstalar:
 curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/omb/install.sh | bash -s -- --uninstall
 ```
 
+## iDRAC: escalera de firmware
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/tools/idrac-firmware-ladder.sh -o /tmp/idrac-ladder.sh
+chmod +x /tmp/idrac-ladder.sh
+sudo /tmp/idrac-ladder.sh --dir /ruta/con/DUPs --dry-run   # ver el plan
+sudo /tmp/idrac-ladder.sh --dir /ruta/con/DUPs             # aplicar
+```
+
+Valida: root, `ipmitool`, `/dev/ipmi0`, tamaño y nombre de cada DUP, orden de versiones, saltos no soportados (exige llegar a 3.30.30.30 antes de 5.x) y verifica la versión reportada por el iDRAC tras cada paso. Si algo no cuadra, se detiene sin seguir.
+
 ## Configuración
 
 | Variable | Efecto |
