@@ -47,6 +47,24 @@ curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/ins
 install.sh [--user|--system] [--uninstall] [--dry-run]
 ```
 
+## Oh My Bash (OMB)
+
+Si usa Oh My Bash, hay un tema equivalente que respeta su `scm_prompt_info` y su historial:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/omb/install.sh | bash
+```
+
+Copia el tema en `~/.oh-my-bash/themes/vgm-tron/` y pone `OSH_THEME="vgm-tron"` en `~/.bashrc` (con respaldo y memoria del tema anterior).
+
+![Tema OMB](docs/screenshot-omb.png)
+
+Desinstalar:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/omb/install.sh | bash -s -- --uninstall
+```
+
 ## Configuración
 
 | Variable | Efecto |
