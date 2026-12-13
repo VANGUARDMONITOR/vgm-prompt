@@ -157,6 +157,7 @@ for item in "${PLAN[@]}"; do
             die "El paquete $v no soporta este modelo (revise la rama: 14G usa 6.x, no 7.x). iDRAC intacto."
         fi
         if printf '%s' "$out" | grep -qiE 'minimum|version.*required|downgrade'; then
+            printf '%s\n' "$out" | grep -iE 'minimum|required|downgrade|current version|target' | head -4 | sed 's/^/    /'
             die "El DUP $v exige una versión intermedia. iDRAC intacto."
         fi
         die "El DUP $v terminó con código $rc. iDRAC intacto."
