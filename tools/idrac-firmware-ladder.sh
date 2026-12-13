@@ -137,9 +137,17 @@ for item in "${PLAN[@]}"; do
         warn "no parece un ELF; Dell DUP suele serlo, continúo"
     fi
 
-    timeout 3600 "$f" 2>&1 | tee -a "$LOG"
+    out=$(timeout 3600 "$f" 2>&1 | tee -a "$LOG")
     rc=${PIPESTATUS[0]}
-    [ "$rc" -eq 0 ] || die "El DUP $v terminó con código $rc"
+    if [ "$rc" -ne 0 ]; then
+        if printf '%s' "$out" | grep -qi 'not compatible with your system'; then
+            die "El paquete $v no soporta este modelo (revise la rama: 14G usa 6.x, no 7.x). iDRAC intacto."
+        fi
+        if printf '%s' "$out" | grep -qiE 'minimum|version.*required|downgrade'; then
+            die "El DUP $v exige una versión intermedia. iDRAC intacto."
+        fi
+        die "El DUP $v terminó con código $rc. iDRAC intacto."
+    fi
 
     say "Esperando a que el iDRAC vuelva con $v (hasta 20 min)"
     sleep "${VGM_WAIT_INITIAL:-45}"
