@@ -84,6 +84,23 @@ sudo /tmp/idrac-ladder.sh --dir /ruta/con/DUPs             # aplicar
 
 Valida: root, `ipmitool`, `/dev/ipmi0`, tamaño y nombre de cada DUP, orden de versiones, saltos no soportados (exige llegar a 3.30.30.30 antes de 5.x) y verifica la versión reportada por el iDRAC tras cada paso. Si algo no cuadra, se detiene sin seguir.
 
+## Librerías 32-bit (DUPs antiguos)
+
+Los paquetes de iDRAC de 2018-2019 son binarios de 32 bits y piden `libstdc++.so.5` y `libxml2.so.2`. En Ubuntu 24.04 no vienen instalados:
+
+```bash
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install -y libxml2:i386
+
+mkdir -p ~/idrac-libs
+cd /tmp
+curl -fsSLO http://archive.debian.org/debian/pool/main/g/gcc-3.3/libstdc++5_3.3.6-18_i386.deb
+dpkg-deb -x libstdc++5_3.3.6-18_i386.deb ~/idrac-libs
+```
+
+`idrac-firmware-ladder.sh` detecta `~/idrac-libs` y añade `LD_LIBRARY_PATH` automáticamente antes de ejecutar cada DUP.
+
 ## Configuración
 
 | Variable | Efecto |

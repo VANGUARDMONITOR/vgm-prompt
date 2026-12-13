@@ -10,6 +10,8 @@
 set -uo pipefail
 
 DIR=""
+REAL_HOME=$(getent passwd "${SUDO_USER:-$USER}" 2>/dev/null | cut -d: -f6)
+[ -n "$REAL_HOME" ] || REAL_HOME="$HOME"
 ASSUME_YES=0
 DRY=0
 FORCE=0
@@ -146,6 +148,9 @@ for item in "${PLAN[@]}"; do
     fi
 
     chmod +x "$f" 2>/dev/null || true
+    for libdir in "$REAL_HOME/idrac-libs/usr/lib/i386-linux-gnu" "$REAL_HOME/idrac-libs/usr/lib" "/usr/lib/i386-linux-gnu"; do
+        [ -d "$libdir" ] && export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    done
     if ! file "$f" 2>/dev/null | grep -qi 'ELF'; then
         warn "no parece un ELF; Dell DUP suele serlo, continúo"
     fi
@@ -153,6 +158,9 @@ for item in "${PLAN[@]}"; do
     out=$(timeout 3600 "$f" 2>&1 | tee -a "$LOG")
     rc=${PIPESTATUS[0]}
     if [ "$rc" -ne 0 ]; then
+        if printf '%s' "$out" | grep -qiE 'libstdc\+\+\.so\.5|libxml2\.so\.2'; then
+            die "El DUP es de 32 bits y le faltan librerías antiguas. Vea la sección 'Librerías 32-bit' del README (libstdc++.so.5 + libxml2.so.2). iDRAC intacto."
+        fi
         if printf '%s' "$out" | grep -qi 'not compatible with your system'; then
             die "El paquete $v no soporta este modelo (revise la rama: 14G usa 6.x, no 7.x). iDRAC intacto."
         fi
