@@ -148,7 +148,7 @@ for item in "${PLAN[@]}"; do
     fi
 
     chmod +x "$f" 2>/dev/null || true
-    for libdir in "$REAL_HOME/idrac-libs/usr/lib/i386-linux-gnu" "$REAL_HOME/idrac-libs/usr/lib" "/usr/lib/i386-linux-gnu"; do
+    for libdir in "$REAL_HOME/idrac-libs/usr/lib/x86_64-linux-gnu" "$REAL_HOME/idrac-libs/usr/lib/i386-linux-gnu" "$REAL_HOME/idrac-libs/usr/lib" "/usr/lib/i386-linux-gnu" "/usr/lib/x86_64-linux-gnu"; do
         [ -d "$libdir" ] && export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
     done
     if ! file "$f" 2>/dev/null | grep -qi 'ELF'; then
