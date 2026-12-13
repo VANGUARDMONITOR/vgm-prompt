@@ -168,6 +168,7 @@ for item in "${PLAN[@]}"; do
             printf '%s\n' "$out" | grep -iE 'minimum|required|downgrade|current version|target' | head -4 | sed 's/^/    /'
             die "El DUP $v exige una versión intermedia. iDRAC intacto."
         fi
+        printf '%s\n' "$out" | tail -6 | sed 's/^/    /'
         die "El DUP $v terminó con código $rc. iDRAC intacto."
     fi
 
