@@ -16,18 +16,20 @@ FORCE=0
 LOG="/var/log/vgm-idrac-ladder.log"
 MIN_SIZE_MB=${VGM_MIN_SIZE_MB:-20}
 
-for arg in "$@"; do
-    case "$arg" in
-        --dir) ;;
-        --dir=*) DIR="${arg#*=}" ;;
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --dir) DIR="${2:-}"; shift ;;
+        --dir=*) DIR="${1#*=}" ;;
         --yes|-y) ASSUME_YES=1 ;;
         --dry-run) DRY=1 ;;
         --force) FORCE=1 ;;
         -h|--help)
             sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
             exit 0 ;;
-        *) if [ -d "$arg" ]; then DIR="$arg"; else echo "Opción desconocida: $arg" >&2; exit 2; fi ;;
+        *)
+            if [ -d "$1" ]; then DIR="$1"; else echo "Opción desconocida: $1" >&2; exit 2; fi ;;
     esac
+    shift
 done
 
 say(){ printf '\033[1;36m==>\033[0m %s\n' "$*" | tee -a "$LOG"; }
