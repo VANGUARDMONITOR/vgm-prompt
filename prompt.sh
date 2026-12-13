@@ -66,8 +66,8 @@ _vgm_prompt() {
     PS1+="${_V_RED}▰▰▰${_V_R}  ${net}  "
     PS1+="${_V_CYN}[◉ \t]${_V_R}  "
     PS1+="${_V_AMB}[⚡ ${VGM_CMD_STR}]${_V_R}\n"
-    PS1+="${_V_RED}▯${_V_R}\n"
-    PS1+="${_V_RED}▯${_V_R} ${_V_WHT}${user}${_V_R} ${_V_MAG}▸${_V_R} ${_V_CYN}${host}${_V_R} ${_V_RED}▮${_V_R}  ${_V_GRN}⚡${_V_R} ${_V_AMB}${path}${_V_R} "
+    PS1+="${_V_RED}▌${_V_R}\n"
+    PS1+="${_V_RED}▌${_V_R} ${_V_WHT}${user}${_V_R} ${_V_MAG}▸${_V_R} ${_V_CYN}${host}${_V_R} ${_V_RED}▮${_V_R}  ${_V_GRN}⚡${_V_R} ${_V_AMB}${path}${_V_R} "
     return $exit_code
 }
 

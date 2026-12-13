@@ -8,13 +8,13 @@ Tema cyberpunk para bash: barras neón, **NET·LINK**, reloj, contador de comand
 
 ```
 ▰▰▰  [▲ NET·LINK 192.168.1.14]  [◉ 23:29:18]  [⚡ 0002]
-▯
-▯ pgarcia ▸ CSL-DOMAIN-ANALYZER ▮  ⚡ /var/log
+▌
+▌ pgarcia ▸ CSL-DOMAIN-ANALYZER ▮  ⚡ /var/log
 ```
 
 | Elemento | Significado | Color |
 |---|---|---|
-| `▰▰▰` / `▯` / `▮` | barra lateral | rojo neón |
+| `▰▰▰` / `▌` / `▮` | barra lateral | rojo neón |
 | `▲ NET·LINK` | enlace de red activo (▼ rojo si no hay) | verde ácido |
 | IP local | primera IPv4 del equipo | gris |
 | `◉` hora | reloj al momento del prompt | cian |
@@ -69,7 +69,7 @@ O dentro de la sesión: `vgm_prompt_off`
 
 - bash 4+
 - Terminal con soporte de 256 colores
-- Fuente con glifos `▰ ▯ ▮ ▸ ◉ ▲ ⚡ ` (Windows Terminal, Kitty, WezTerm, GNOME Terminal)
+- Fuente con glifos `▰ ▌ ▮ ▸ ◉ ▲ ⚡ ` (Windows Terminal, Kitty, WezTerm, GNOME Terminal)
 
 Si su fuente no trae algún glifo, cambie los caracteres en la sección de PS1 de `prompt.sh`.
 
