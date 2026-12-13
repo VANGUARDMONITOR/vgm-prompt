@@ -13,6 +13,7 @@ DIR=""
 ASSUME_YES=0
 DRY=0
 FORCE=0
+ONLY=""
 LOG="/var/log/vgm-idrac-ladder.log"
 MIN_SIZE_MB=${VGM_MIN_SIZE_MB:-20}
 
@@ -23,6 +24,8 @@ while [ $# -gt 0 ]; do
         --yes|-y) ASSUME_YES=1 ;;
         --dry-run) DRY=1 ;;
         --force) FORCE=1 ;;
+        --only) ONLY="${2:-}"; shift ;;
+        --only=*) ONLY="${1#*=}" ;;
         -h|--help)
             sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
             exit 0 ;;
@@ -94,6 +97,16 @@ for f in "${FILES[@]}"; do
 done
 
 [ "${#PLAN[@]}" -gt 0 ] || { ok "Nada por actualizar: ya está en la última versión del directorio"; exit 0; }
+
+if [ -n "$ONLY" ]; then
+    FILTERED=()
+    for item in "${PLAN[@]}"; do
+        case "${item%%|*}" in "$ONLY") FILTERED+=("$item") ;; esac
+    done
+    [ "${#FILTERED[@]}" -gt 0 ] || die "No hay paquete que coincida con --only $ONLY en $DIR"
+    PLAN=("${FILTERED[@]}")
+    say "Filtrado por --only: se aplicará solo $ONLY"
+fi
 
 # ordenar por versión
 IFS=$'\n' PLAN=($(printf '%s\n' "${PLAN[@]}" | sort -t'|' -k1,1V)); unset IFS
