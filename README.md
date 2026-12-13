@@ -24,6 +24,14 @@ Tema cyberpunk para bash: barras neón, **NET·LINK**, reloj, contador de comand
 | host | nombre corto del equipo | cian |
 | `⚡ ruta` | directorio actual (`~` abreviado) | ámbar |
 
+## Todo en uno (banner + prompt)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/VANGUARDMONITOR/vgm-prompt/main/full-install.sh | sudo bash -s -- --theme csl
+```
+
+Instala el banner de login (tema CSL Tron, purgando lo anterior) y deja el prompt de Oh My Bash a juego, para el usuario que ejecuta `sudo`. Con `--no-banner` o `--no-prompt` se omite cada parte.
+
 ## Instalación
 
 *Por usuario (recomendado, sin sudo):*
