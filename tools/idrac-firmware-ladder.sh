@@ -39,6 +39,13 @@ die(){ printf '\033[1;31m[✘]\033[0m %s\n' "$*" | tee -a "$LOG"; exit 1; }
 
 ver_ge(){ [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }
 
+# El iDRAC reporta a veces la versión truncada (3.15 en vez de 3.15.15.15).
+ver_match(){
+    case "$2" in "$1"*) return 0 ;; esac
+    case "$1" in "$2"*) return 0 ;; esac
+    return 1
+}
+
 ipmi(){ ipmitool "$@"; }
 cur_version(){ ipmi mc info 2>/dev/null | awk -F': *' '/Firmware Revision/{print $2}' | tr -d ' '; }
 
@@ -79,7 +86,7 @@ for f in "${FILES[@]}"; do
     if [ "$size_mb" -lt "$MIN_SIZE_MB" ]; then
         warn "tamaño sospechoso ($size_mb MB): $base"; continue
     fi
-    if ver_ge "$MC_VER" "$ver"; then
+    if ver_ge "$MC_VER" "$ver" || ver_match "$MC_VER" "$ver"; then
         say "ya cubierto: $ver (actual $MC_VER) — se omite"
         continue
     fi
@@ -141,12 +148,12 @@ for item in "${PLAN[@]}"; do
         if timeout 15 ipmitool mc info >/dev/null 2>&1; then
             seen=$(cur_version)
             [ -n "$seen" ] && printf '   reporta: %s\n' "$seen" | tee -a "$LOG"
-            [ "$seen" = "$v" ] && break
+            ver_match "$seen" "$v" && break
         fi
         sleep "${VGM_POLL_SLEEP:-20}"; tries=$((tries+1)); printf '.'
     done
     echo
-    if [ "$seen" != "$v" ]; then
+    if ! ver_match "$seen" "$v"; then
         die "El iDRAC no llegó a $v (reporta '${seen:-sin respuesta}'). Detengo la escalera."
     fi
     ok "$v instalada y verificada"
